@@ -1,4 +1,5 @@
-# Skin House India: static site, no build step. Files in site/ are served as-is.
+# Skin House India: static site, no build step.
+# The files in site/ are served as-is. Every push to a branch or pull request gets a deploy preview.
 [build]
   publish = "site"
   command = ""
@@ -7,3 +8,9 @@
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
