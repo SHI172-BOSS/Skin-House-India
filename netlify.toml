@@ -1,0 +1,9 @@
+# Skin House India: static site, no build step. Files in site/ are served as-is.
+[build]
+  publish = "site"
+  command = ""
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
