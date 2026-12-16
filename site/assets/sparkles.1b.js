@@ -11,7 +11,7 @@
   const COLORS = ["#7ff2df", "#a8fff0", "#f5a9c4", "#ffc7d9", "#f3cf7a", "#ffe6a8", "#ffffff"];
   const PER_BURST = coarse ? 18 : 32;
   const MAX = coarse ? 70 : 160;
-  const SKIP = "a,button,input,textarea,select,label,summary,details,dialog,form,[role=button],[role=dialog],.site-header,.mobile-menu,.wa-float,.book-bar,[data-no-sparkle]";
+  const SKIP = "a,button,input,textarea,select,label,summary,details,dialog,form,[role=button],[role=dialog],.site-header,.mobile-menu,.wa-fab,.mobile-cta,.menu-toggle,[data-no-sparkle]";
 
   let canvas = null, ctx = null, dpr = 1, raf = 0, last = 0;
   const parts = [];
