@@ -37,7 +37,7 @@
   const heroContent = document.querySelector("[data-hero-content]");
   if (heroContent) {
     gsap.to(heroContent, {
-      yPercent: -14, opacity: 0.1, filter: "blur(6px)", ease: "none",
+      yPercent: -14, opacity: 0.1, ease: "none",
       scrollTrigger: { trigger: "[data-hero]", start: "top top", end: "bottom 15%", scrub: true },
     });
   }
@@ -83,7 +83,7 @@
     const items = [...wrap.querySelectorAll("[data-step]")];
 
     mm.add("(min-width: 900px) and (min-height: 640px)", () => {
-      gsap.set(items, { opacity: 0.22, y: 40, filter: "blur(6px)" });
+      gsap.set(items, { opacity: 0.22, y: 40 });
       gsap.set(bar, { scaleX: 0 });
       const tl = gsap.timeline({
         defaults: { ease: "power2.out" },
@@ -91,7 +91,7 @@
       });
       items.forEach((it, i) => {
         tl.to(bar, { scaleX: (i + 1) / items.length, duration: 1, ease: "none" }, i)
-          .to(it, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.7 }, i + 0.15)
+          .to(it, { opacity: 1, y: 0, duration: 0.7 }, i + 0.15)
           .add(() => items.forEach((x, j) => x.classList.toggle("is-active", j <= i)), i + 0.3);
       });
       tl.to({}, { duration: 0.4 });
@@ -102,7 +102,7 @@
       gsap.set(bar, { scaleY: 0 });
       gsap.to(bar, { scaleY: 1, ease: "none", scrollTrigger: { trigger: wrap, start: "top 75%", end: "bottom 60%", scrub: true } });
       items.forEach((it) => {
-        gsap.fromTo(it, { opacity: 0, y: 36, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.9, ease: "power3.out",
+        gsap.fromTo(it, { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.9, ease: "power3.out",
           scrollTrigger: { trigger: it, start: "top 85%", toggleActions: "play none none reverse", onEnter: () => it.classList.add("is-active"), onLeaveBack: () => it.classList.remove("is-active") } });
       });
     });
