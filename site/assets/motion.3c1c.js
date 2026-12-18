@@ -33,9 +33,11 @@
 
   const mm = gsap.matchMedia();
 
-  /* ---------- Hero: content drifts up and blurs out as the 3D scene takes over ---------- */
+  /* ---------- Hero: content drifts up and fades as the 3D scene takes over (desktop only;
+     on phones the hero text stays fully sharp and visible while scrolling) ---------- */
   const heroContent = document.querySelector("[data-hero-content]");
-  if (heroContent) {
+  const phone = matchMedia("(max-width: 767px), (pointer: coarse)").matches;
+  if (heroContent && !phone) {
     gsap.to(heroContent, {
       yPercent: -14, opacity: 0.1, ease: "none",
       scrollTrigger: { trigger: "[data-hero]", start: "top top", end: "bottom 15%", scrub: true },

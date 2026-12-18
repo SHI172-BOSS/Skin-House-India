@@ -7,7 +7,7 @@
 (() => {
   "use strict";
 
-  const ASSETS = {"gl":"/assets/gl.3c1b.js","motion":"/assets/motion.3c1a.js","gsap":"/assets/vendor/gsap-3.15.1.min.js","scrollTrigger":"/assets/vendor/ScrollTrigger-3.15.1.min.js","lenis":"/assets/vendor/lenis-1.3.30.min.js"}; // replaced at build time with the fingerprinted bundle + vendor URLs
+  const ASSETS = {"gl":"/assets/gl.3c1b.js","motion":"/assets/motion.3c1c.js","gsap":"/assets/vendor/gsap-3.15.1.min.js","scrollTrigger":"/assets/vendor/ScrollTrigger-3.15.1.min.js","lenis":"/assets/vendor/lenis-1.3.30.min.js"}; // replaced at build time with the fingerprinted bundle + vendor URLs
   const WHATSAPP_URL = "https://wa.me/918849186404";
   const FORM_ENDPOINT = "/__forms.html";
 
