@@ -1,0 +1,58 @@
+/* Partner With Us page (partner.html) */
+.partner-apply { display: grid; gap: clamp(20px, 3vw, 32px); align-items: start; max-width: 1080px; margin-inline: auto; }
+@media (min-width: 960px) {
+  .partner-apply { grid-template-columns: minmax(0, 420px) minmax(0, 1fr); }
+  .partner-apply .price-card { position: sticky; top: calc(var(--header-h) + 24px); }
+}
+.partner-apply .price-card { width: 100%; }
+.partner-apply .price-card__offer[hidden], .partner-apply .price-card__was[hidden] { display: none; }
+.partner-secure { display: flex; gap: 10px; align-items: flex-start; margin-top: 24px; color: var(--muted); font-size: 0.8125rem; }
+.partner-secure .icon { flex: none; width: 18px; height: 18px; margin-top: 1px; color: var(--gold); }
+.partner-form-card { padding: clamp(22px, 4vw, 40px); }
+.partner-form-card:hover { --lift: 0px; }
+.partner-form { display: grid; gap: 16px; }
+.partner-form[hidden], .pp-step[hidden], .pp-pay[hidden], .pp-qr[hidden] { display: none; }
+.pp-step { margin: 0; padding: 0; border: 0; min-width: 0; }
+
+/* Step indicator */
+.pp-steps { display: flex; gap: 10px; margin: 0 0 8px; padding: 0; list-style: none; counter-reset: none; }
+.pp-steps li { display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 6px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); font-size: 0.875rem; font-weight: 600; transition: color 0.3s ease, border-color 0.3s ease, background-color 0.3s ease; }
+.pp-steps li span { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: rgba(255, 255, 255, 0.06); font-size: 0.8rem; }
+.pp-steps li.is-current { color: var(--text); border-color: rgba(168, 255, 232, 0.45); background: rgba(168, 255, 232, 0.06); }
+.pp-steps li.is-current span { background: var(--aqua); color: var(--ink-on-light, #04111c); }
+.pp-steps li.is-done span { background: rgba(168, 255, 232, 0.25); color: var(--aqua); }
+
+/* Referral code */
+.code-row { display: flex; gap: 10px; }
+.code-row input {
+  flex: 1; min-width: 0; min-height: 50px; padding: 12px 15px; border: 1px dashed rgba(232, 194, 122, 0.55); border-radius: 14px;
+  background: rgba(232, 194, 122, 0.05); color: var(--text); font: 600 1rem/1.4 var(--sans); letter-spacing: 0.06em; text-transform: uppercase;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.code-row input::placeholder { color: rgba(213, 227, 225, 0.55); font-weight: 400; letter-spacing: 0; text-transform: none; }
+.code-row input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 4px rgba(232, 194, 122, 0.16); }
+.code-row input[aria-invalid="true"] { border-color: #ffb3a8; }
+.code-row .btn { flex: none; min-height: 50px; padding-inline: 22px; }
+.code-status { min-height: 1.3em; margin: 0; font-size: 0.85rem; font-weight: 500; color: var(--muted); }
+.code-status[data-state="ok"] { color: var(--gold); }
+.code-status[data-state="error"] { color: #ffb3a8; }
+
+/* Payment step */
+.pp-pay { display: grid; gap: 16px; justify-items: stretch; }
+.pp-pay__amount { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 16px 18px; border-radius: 16px; background: rgba(232, 194, 122, 0.08); box-shadow: inset 0 0 0 1px rgba(232, 194, 122, 0.3); }
+.pp-pay__amount span { color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+.pp-pay__amount strong { color: #f6cf9c; font-family: var(--serif); font-size: 1.9rem; font-weight: 500; line-height: 1; }
+.pp-qr { justify-self: center; width: min(240px, 70vw); aspect-ratio: 1; padding: 10px; border-radius: 20px; background: #fff; box-shadow: 0 0 0 1px rgba(232, 194, 122, 0.5), 0 20px 50px -18px rgba(168, 255, 232, 0.45); }
+.pp-qr svg { display: block; width: 100%; height: 100%; }
+.pp-pay__hint { margin: 0; text-align: center; color: var(--muted); font-size: 0.875rem; }
+.pp-pay__id { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 0; color: var(--muted); font-size: 0.875rem; }
+.pp-pay__id code { padding: 4px 10px; border-radius: 8px; background: rgba(255, 255, 255, 0.06); color: var(--text); font-size: 0.9rem; word-break: break-all; }
+.pp-copy, .pp-back { min-height: 36px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 999px; background: transparent; color: var(--aqua); font: 600 0.8125rem/1 var(--sans); cursor: pointer; }
+.pp-copy:hover, .pp-back:hover { border-color: var(--aqua); }
+.pp-back { justify-self: center; min-height: 44px; border-color: transparent; color: var(--muted); }
+/* The UPI app button only makes sense on phones; desktops scan the QR. */
+@media (hover: hover) and (pointer: fine) { .pp-upi-btn { display: none; } }
+.partner-success { padding: 24px 0 8px; }
+.partner-success h3 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); }
+.partner-success p { margin-top: 10px; color: var(--muted); }
+.partner-success .hero__ctas { justify-content: center; margin-top: 22px; }

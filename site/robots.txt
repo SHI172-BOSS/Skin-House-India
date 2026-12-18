@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://skinhouseindia.com/sitemap.xml
