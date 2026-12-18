@@ -213,7 +213,8 @@ export function start(canvas, { reduced = false } = {}) {
   const coarse = matchMedia("(pointer: coarse)").matches;
   const mobile = coarse || innerWidth < 768;
   const scene = document.body.dataset.scene || "hero";
-  let dprCap = mobile ? 1 : 1.5;
+  // Phones: render at up to 2x so the ribbons stay crisp on high-density screens (1x looked soft/blurry).
+  let dprCap = mobile ? 2 : 1.5;
 
   const compile = (vs, fs) => {
     const p = gl.createProgram();
@@ -389,6 +390,8 @@ export function start(canvas, { reduced = false } = {}) {
       gl.drawElements(gl.TRIANGLES, grid.idx.length, gl.UNSIGNED_SHORT, 0);
     }
 
+    // The out-of-focus bokeh particles read as blurry smudges on phones, so they are desktop-only.
+    if (mobile) return;
     gl.useProgram(pts.p);
     attrib(pts, "position", ptsPos, 3);
     attrib(pts, "aSeed", ptsSeed, 3);
@@ -420,7 +423,7 @@ export function start(canvas, { reduced = false } = {}) {
     if (frames < 90) {
       frames++;
       if (dt > 0.028) slowFrames++;
-      if (frames === 90 && slowFrames > 45 && dprCap > 0.75) { dprCap = Math.max(0.75, dprCap * 0.7); W = 0; resize(); }
+      if (frames === 90 && slowFrames > 45 && dprCap > (mobile ? 1.25 : 0.75)) { dprCap = Math.max(mobile ? 1.25 : 0.75, dprCap * 0.7); W = 0; resize(); }
     }
     update(clock, below && mobile ? dt * 2 : dt);
     draw(clock);
