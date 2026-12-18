@@ -178,3 +178,8 @@
   .vc-dialog__inner { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
   .vc-actions .btn { flex: 1 1 0; }
 }
+
+/* Coming soon state */
+.vc-soon .vc-head{text-align:center;max-width:40rem;margin-inline:auto}
+.vc-soon__badge{display:inline-block;margin:0 0 .75rem;padding:.3rem .8rem;border:1px solid rgba(214,182,120,.45);border-radius:999px;color:#d6b678;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}
+.vc-soon .vc-actions{margin-top:1.75rem;gap:.75rem;flex-wrap:wrap}
