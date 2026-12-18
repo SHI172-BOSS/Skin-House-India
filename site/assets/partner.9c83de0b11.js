@@ -135,9 +135,10 @@
     if (p.method === "upi") {
       const note = `SHI Partner ${form.elements.business.value}`.slice(0, 50);
       const params = new URLSearchParams({ pa: p.upiId, pn: p.payeeName, am: q.amount.toFixed(2), cu: "INR", tn: note });
-      const uri = "upi://pay?" + params.toString().replace(/\+/g, "%20");
+      const uri = "upi://pay?" + params.toString().replace(/\+/g, "%20").replace(/%40/g, "@");
       $("[data-pp-upi-link]").href = uri;
       $("[data-pp-upi-id]").textContent = p.upiId;
+      $("[data-pp-payee]").textContent = p.payeeName && p.payeeName !== "Skin House India" ? `Your app will show the payee as ${p.payeeName}, for Skin House India.` : "";
       renderQr(uri);
     } else if (p.method === "link") {
       $("[data-pp-pay-url]").href = p.url;
