@@ -1,6 +1,6 @@
 /* Partner With Us: two-step application (details, then payment) for the Netlify form "partner-application".
- * The referral code check and payment details come from /api/partner-checkout (netlify/functions/partner-checkout.mjs),
- * so codes and the UPI ID live in Netlify environment variables, not in this file. */
+ * The fee and payment details come from /api/partner-checkout (netlify/functions/partner-checkout.mjs), so the
+ * UPI ID and any hosted payment link live in Netlify environment variables, not in this file. */
 (() => {
   "use strict";
   const root = document.querySelector("[data-partner]");
@@ -16,15 +16,12 @@
   const form = $("[data-pp-form]");
   const steps = { details: $("[data-pp-step='details']"), pay: $("[data-pp-step='pay']") };
   const dots = { details: $("[data-pp-dot='details']"), pay: $("[data-pp-dot='pay']") };
-  const codeInput = $("#pp-code");
-  const applyBtn = $("[data-pp-apply]");
-  const codeStatus = $("[data-pp-code-status]");
   const status = $("[data-pp-status]");
   const nextLabel = $("[data-pp-next-label]");
-  const price = { was: $("[data-pp-was]"), now: $("[data-pp-price]"), offer: $("[data-pp-offer]") };
   const success = $("[data-pp-success]");
+  const FALLBACK = { fee: 2500, amount: 2500, payment: { method: "manual" } };
 
-  let quote = null; // last successful response from the API for the current code
+  let quote = null; // last response from the API
   let busy = false;
 
   const setStatus = (el, text, state) => {
@@ -32,69 +29,25 @@
     if (state) el.dataset.state = state; else el.removeAttribute("data-state");
   };
 
-  const fetchQuote = async (code) => {
-    const res = await fetch(API, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ code }),
-    });
-    if (!res.ok) throw new Error(String(res.status));
-    return res.json();
-  };
-
-  const showPrice = (q) => {
-    const fee = q ? q.fee : 2500;
-    const amount = q ? q.amount : fee;
-    const discounted = Boolean(q && q.discount > 0);
-    price.now.textContent = inr(amount);
-    price.was.hidden = !discounted;
-    price.was.querySelector("s").lastChild.textContent = inr(fee);
-    price.offer.hidden = !discounted;
-    price.offer.textContent = discounted ? `Referral code applied: ${inr(q.discount)} off` : "";
-    if (discounted && price.now.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      price.now.animate([{ transform: "scale(1.12)", filter: "brightness(1.4)" }, { transform: "none", filter: "none" }], { duration: 600, easing: "cubic-bezier(.2,.8,.2,1)" });
-    }
+  const showAmount = (amount) => {
+    $("[data-pp-price]").textContent = inr(amount);
     nextLabel.textContent = `Continue to payment · ${inr(amount)}`;
     $$("[data-pp-pay-amount]").forEach((el) => { el.textContent = inr(amount); });
   };
 
-  /* Checks the code in the box (empty means no code). Returns the quote, or null if the code is invalid or the check failed. */
-  const applyCode = async () => {
-    const code = codeInput.value.trim();
-    if (quote && (quote.code || "") === code.toUpperCase().replace(/\s+/g, "")) return quote;
-    applyBtn.disabled = true;
-    setStatus(codeStatus, code ? "Checking code…" : "");
+  /* Gets the fee and how to pay it. If the check is unavailable the page still works: the team sends payment details on WhatsApp. */
+  const getQuote = async () => {
+    if (quote) return quote;
     try {
-      const q = await fetchQuote(code);
-      if (!q.valid) {
-        quote = null;
-        showPrice(null);
-        setStatus(codeStatus, q.message || "That referral code isn't valid.", "error");
-        codeInput.setAttribute("aria-invalid", "true");
-        return null;
-      }
-      quote = q;
-      codeInput.removeAttribute("aria-invalid");
-      showPrice(q);
-      setStatus(codeStatus, q.discount ? `Code applied. You save ${inr(q.discount)}.` : "", q.discount ? "ok" : "");
-      return q;
+      const res = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+      if (!res.ok) throw new Error(String(res.status));
+      quote = await res.json();
     } catch {
-      // Without a code the page still works if the check is unavailable: the team sends payment details on WhatsApp.
-      if (!code) return { valid: true, code: null, fee: 2500, discount: 0, amount: 2500, payment: { method: "manual" } };
-      setStatus(codeStatus, "We couldn't check the code right now. Please try again in a moment.", "error");
-      return null;
-    } finally {
-      applyBtn.disabled = false;
+      return FALLBACK;
     }
+    showAmount(quote.amount);
+    return quote;
   };
-
-  applyBtn.addEventListener("click", () => { quote = null; applyCode(); });
-  codeInput.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); quote = null; applyCode(); } });
-  codeInput.addEventListener("input", () => {
-    if (quote && quote.code) { quote = null; showPrice(null); }
-    codeInput.removeAttribute("aria-invalid");
-    setStatus(codeStatus, "");
-  });
 
   const goTo = (name) => {
     for (const [k, el] of Object.entries(steps)) el.hidden = k !== name;
@@ -120,7 +73,6 @@
   const preparePayment = (q) => {
     const p = q.payment || { method: "manual" };
     form.elements.amount.value = String(q.amount);
-    form.elements.applied_code.value = q.code || "";
     form.elements.payment_method.value = p.method;
     $("[data-pp-pay-upi]").hidden = p.method !== "upi";
     $("[data-pp-pay-link]").hidden = p.method !== "link";
@@ -173,8 +125,7 @@
     btn.classList.add("is-loading");
     try {
       if (onDetails) {
-        const q = await applyCode();
-        if (!q) { if (codeInput.value.trim()) codeInput.focus(); return; }
+        const q = await getQuote();
         preparePayment(q);
         goTo("pay");
         return;

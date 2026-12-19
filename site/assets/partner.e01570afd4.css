@@ -5,7 +5,6 @@
   .partner-apply .price-card { position: sticky; top: calc(var(--header-h) + 24px); }
 }
 .partner-apply .price-card { width: 100%; }
-.partner-apply .price-card__offer[hidden], .partner-apply .price-card__was[hidden] { display: none; }
 .partner-secure { display: flex; gap: 10px; align-items: flex-start; margin-top: 24px; color: var(--muted); font-size: 0.8125rem; }
 .partner-secure .icon { flex: none; width: 18px; height: 18px; margin-top: 1px; color: var(--gold); }
 .partner-form-card { padding: clamp(22px, 4vw, 40px); }
@@ -21,21 +20,6 @@
 .pp-steps li.is-current { color: var(--text); border-color: rgba(168, 255, 232, 0.45); background: rgba(168, 255, 232, 0.06); }
 .pp-steps li.is-current span { background: var(--aqua); color: var(--ink-on-light, #04111c); }
 .pp-steps li.is-done span { background: rgba(168, 255, 232, 0.25); color: var(--aqua); }
-
-/* Referral code */
-.code-row { display: flex; gap: 10px; }
-.code-row input {
-  flex: 1; min-width: 0; min-height: 50px; padding: 12px 15px; border: 1px dashed rgba(232, 194, 122, 0.55); border-radius: 14px;
-  background: rgba(232, 194, 122, 0.05); color: var(--text); font: 600 1rem/1.4 var(--sans); letter-spacing: 0.06em; text-transform: uppercase;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
-}
-.code-row input::placeholder { color: rgba(213, 227, 225, 0.55); font-weight: 400; letter-spacing: 0; text-transform: none; }
-.code-row input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 4px rgba(232, 194, 122, 0.16); }
-.code-row input[aria-invalid="true"] { border-color: #ffb3a8; }
-.code-row .btn { flex: none; min-height: 50px; padding-inline: 22px; }
-.code-status { min-height: 1.3em; margin: 0; font-size: 0.85rem; font-weight: 500; color: var(--muted); }
-.code-status[data-state="ok"] { color: var(--gold); }
-.code-status[data-state="error"] { color: #ffb3a8; }
 
 /* Payment step */
 .pp-pay { display: grid; gap: 16px; justify-items: stretch; }
@@ -56,3 +40,17 @@
 .partner-success h3 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); }
 .partner-success p { margin-top: 10px; color: var(--muted); }
 .partner-success .hero__ctas { justify-content: center; margin-top: 22px; }
+
+/* Benefits (title-only cards) */
+.partner-benefit h3 { font-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem); line-height: 1.35; }
+
+/* Example fee */
+.partner-fees { display: grid; justify-content: center; }
+.partner-fee { width: min(100%, 420px); padding: clamp(26px, 4vw, 36px); text-align: center; }
+.partner-fee:hover { --lift: 0px; }
+.partner-fee__name { color: var(--gold); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; }
+.partner-fee__price { margin-top: 8px; color: var(--text); font-family: var(--serif); font-size: clamp(2.4rem, 2rem + 1.6vw, 3rem); font-weight: 450; line-height: 1.1; }
+.partner-fee__note { margin-top: 6px; color: var(--muted); font-size: 0.9rem; }
+
+/* Fine print */
+.partner-fineprint { max-width: 760px; margin: clamp(28px, 4vw, 44px) auto 0; color: var(--muted); font-size: 0.8125rem; line-height: 1.6; text-align: center; }
