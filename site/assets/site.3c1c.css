@@ -656,7 +656,7 @@ h1 em, h2 em, .h2 em { font-style: italic; font-weight: 400; color: var(--rose-l
 .wa-fab .icon { width: 30px; height: 30px; }
 .mobile-cta { display: none; }
 @media (max-width: 767px) {
-  body { padding-bottom: calc(78px + env(safe-area-inset-bottom)); }
+  body:has(.mobile-cta) { padding-bottom: calc(78px + env(safe-area-inset-bottom)); }
   .mobile-cta {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 44; display: flex; gap: 10px;
     padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
@@ -664,7 +664,8 @@ h1 em, h2 em, .h2 em { font-style: italic; font-weight: 400; color: var(--rose-l
     border-top: 1px solid var(--line); view-transition-name: mobile-cta;
   }
   .mobile-cta .btn { flex: 1; }
-  .wa-fab { bottom: calc(90px + env(safe-area-inset-bottom)); width: 54px; height: 54px; }
+  .wa-fab { width: 54px; height: 54px; }
+  body:has(.mobile-cta) .wa-fab { bottom: calc(90px + env(safe-area-inset-bottom)); }
   html.is-locked .mobile-cta { visibility: hidden; }
 }
 
